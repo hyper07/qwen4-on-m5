@@ -1,0 +1,4 @@
+{ "preset": "", "operation": { "fields": [] },
+  "load": { "fields": [
+    { "key": "llm.load.numParallelSessions", "value": 3 },
+    { "key": "llm.load.contextLength", "value": 262144 } ] } }

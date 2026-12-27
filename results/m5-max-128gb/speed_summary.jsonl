@@ -1,0 +1,2 @@
+{"label": "m5-max-128gb", "model": "qwen4-35b-a3b-uncensored-oq4e-mtp", "config": "LM Studio Splash 1.9.3 + DFlash2", "time": "2026-12-27 10:30", "code": 347, "prose": 182, "think": 265, "conc3": 410}
+{"label": "m5-max-128gb", "model": "qwen4-35b-a3b-uncensored-oq4e-mtp", "config": "Splash + DFlash2, on AC but Energy Mode Automatic (pmset powermode 0), Chrome tab 99% CPU + video call running", "time": "2026-12-27 11:08", "code": 348, "prose": 184, "think": 251, "conc3": 327}

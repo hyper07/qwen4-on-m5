@@ -1,0 +1,59 @@
+# Local test card for mlx-community/Muse-Glimmer-1.5-30B-oQ4e: Splash + Meta BF16 DFlash2 draft (muse-glimmer-1.5-30b-assistant), reasoning selector, model's sampling.
+model: local/muse-glimmer-1.5-30b
+base:
+  - key: mlx-community/muse-glimmer-1.5-30b-oq4e
+    sources:
+      - type: huggingface
+        user: mlx-community
+        repo: Muse-Glimmer-1.5-30B-oQ4e
+drafters:
+  - key: meta-models/muse-glimmer-1.5-30b-assistant
+    sources:
+      - type: huggingface
+        user: meta-models
+        repo: Muse-Glimmer-1.5-30B-assistant
+    engines:
+      - splash
+metadataOverrides:
+  domain: llm
+  architectures:
+    - muse_glimmer
+  compatibilityTypes:
+    - safetensors
+  paramsStrings:
+    - 30B
+  minMemoryUsageBytes: 22000000000
+  contextLengths:
+    - 1048576
+  reasoning: true
+  trainedForToolUse: true
+  vision: true
+config:
+  operation:
+    fields:
+      - key: llm.prediction.temperature
+        value: 1.0
+      - key: llm.prediction.topKSampling
+        value: 64
+      - key: llm.prediction.topPSampling
+        value:
+          checked: true
+          value: 0.95
+customFields:
+  - key: reasoningEffort
+    displayName: Reasoning Effort
+    description: Glimmer reasoning strength (low 8, medium 32, high 256, xhigh 512).
+    type: select
+    defaultValue: low
+    options:
+      - value: low
+        label: Low
+      - value: medium
+        label: Medium
+      - value: high
+        label: High
+      - value: xhigh
+        label: XHigh
+    effects:
+      - type: setJinjaVariable
+        variable: reasoning_effort

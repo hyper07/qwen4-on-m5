@@ -1,0 +1,72 @@
+# Local card for bulletshimeji/Qwen4-35B-A3B-Uncensored-oQ8e-mtp: adds Reasoning Effort (default low) and tested sampling.
+model: local/qwen4-35b-a3b-uncensored
+base:
+  - key: bulletshimeji/qwen4-35b-a3b-uncensored-oq8e-mtp
+    sources:
+      - type: huggingface
+        user: bulletshimeji
+        repo: Qwen4-35B-A3B-Uncensored-oQ8e-mtp
+drafters:
+  - key: radixark/qwen4-35b-a3b-dflash2
+    sources:
+      - type: huggingface
+        user: RadixArk
+        repo: Qwen4-35B-A3B-Dflash2
+    engines:
+      - splash
+metadataOverrides:
+  domain: llm
+  architectures:
+    - qwen4_moe
+  compatibilityTypes:
+    - safetensors
+  paramsStrings:
+    - 35B
+  minMemoryUsageBytes: 62000000000
+  contextLengths:
+    - 1048576
+  reasoning: true
+  trainedForToolUse: true
+config:
+  operation:
+    fields:
+      - key: llm.prediction.temperature
+        value: 0.6
+      - key: llm.prediction.topKSampling
+        value: 20
+      - key: llm.prediction.topPSampling
+        value:
+          checked: true
+          value: 0.95
+      - key: llm.prediction.minPSampling
+        value:
+          checked: false
+          value: 0.0
+      - key: llm.prediction.repeatPenalty
+        value:
+          checked: false
+          value: 1.0
+customFields:
+  - key: reasoningEffort
+    displayName: Reasoning Effort
+    description: Low is the tested default; use High for hard design or debugging.
+    type: select
+    defaultValue: low
+    options:
+      - value: high
+        label: High
+      - value: low
+        label: Low
+      - value: "off"
+        label: "Off"
+    effects:
+      - type: setJinjaVariable
+        variable: reasoning_effort
+  - key: enableThinking
+    displayName: Enable Thinking
+    description: Turned off automatically when Reasoning Effort is Off.
+    type: boolean
+    defaultValue: true
+    effects:
+      - type: setJinjaVariable
+        variable: enable_thinking

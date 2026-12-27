@@ -1,0 +1,3 @@
+{"label": "m5-pro-48gb", "model": "qwen4-35b-a3b-uncensored-oq4e-mtp", "config": "LM Studio Splash 1.9.3 + DFlash2, 64K context", "time": "2026-12-27 10:46", "code": 212, "prose": 113, "think": 167, "conc3": 201}
+{"label": "m5-pro-48gb", "model": "mtp-baseline", "config": "baseline: LM Studio MLX (oMLX) + MTP depth 2", "time": "2026-12-27 10:58", "code": 107, "prose": 91, "think": 103, "conc3": 108}
+{"label": "m5-pro-48gb", "model": "qwen4-35b-a3b-uncensored-oq4e-mtp", "config": "LM Studio Splash 1.9.3 + DFlash2, 200K context", "time": "2026-12-27 11:08", "code": 209, "prose": 101, "think": 155, "conc3": 191}

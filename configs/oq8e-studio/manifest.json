@@ -1,0 +1,37 @@
+{
+  "type": "model",
+  "owner": "local",
+  "name": "qwen4-35b-a3b-uncensored",
+  "dependencies": [
+    {
+      "type": "model",
+      "purpose": "baseModel",
+      "modelKeys": [
+        "bulletshimeji/qwen4-35b-a3b-uncensored-oq8e-mtp"
+      ],
+      "sources": [
+        {
+          "type": "huggingface",
+          "user": "bulletshimeji",
+          "repo": "Qwen4-35B-A3B-Uncensored-oQ8e-mtp"
+        }
+      ]
+    }
+  ],
+  "revision": 1,
+  "drafters": [
+    {
+      "key": "radixark/qwen4-35b-a3b-dflash2",
+      "sources": [
+        {
+          "type": "huggingface",
+          "user": "RadixArk",
+          "repo": "Qwen4-35B-A3B-Dflash2"
+        }
+      ],
+      "engines": [
+        "splash"
+      ]
+    }
+  ]
+}
